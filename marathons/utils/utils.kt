@@ -7,3 +7,5 @@ fun Int.ordinal() = "$this" + when {
 	(this % 10) == 3 -> "rd"
 	else -> "th"
 }
+
+fun lineNumber() = Thread.currentThread().stackTrace[2].lineNumber // Throwable().stackTrace[1].lineNumber

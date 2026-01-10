@@ -9,6 +9,7 @@ cat $1 \
 | sed -E 's/^(\s*require\(.*)$/\/\/\1/' \
 | sed -E 's/^(\s*log\s*\{.*\}\s*)$/\/\/\1/' \
 | sed -E 's/^(\s*info\s*\{.*\}\s*)$/\/\/\1/' \
+| sed -E 's/^(.*oppa\(\).*)$/\/\/\1/' \
 >> solution_submit~.kt
 kotlinc -include-runtime -d solution~.jar solution_submit~.kt
 mv solution_submit~.kt solution_submit~.kt.txt

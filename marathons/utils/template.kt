@@ -46,6 +46,7 @@ fun BufferedReader.readInts() = readStrings().map { it.toInt() }
 
 private inline fun log(msg: () -> Any?) { log?.println(msg()) }
 private inline fun info(msg: () -> Any?) { if (VERBOSE) msg().also { print("$it\t"); log { it } } }
+private fun oppa() = info { "OPPA" + Thread.currentThread().stackTrace[2].lineNumber }
 
 fun main() {
 	@Suppress("USELESS_ELVIS", "UNNECESSARY_SAFE_CALL")
