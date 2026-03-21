@@ -3,54 +3,44 @@ package codeforces.kotlinheroes14
 private fun solve() {
 	readInt()
 	val a = readInts()
-	var empty = 0
-	val seen = mutableSetOf<Int>()
-	val unseen = (0..a.size).toSortedSet()
 
 	val m = a.count { it == -1 } + 1
-	val stirling = List(m) { ModularHArray(m) { 0.toModularUnsafe() } }
-	val cover = List(m) { ModularHArray(m) { 0.toModularUnsafe() } }
-	val cnk = List(m) { ModularHArray(m) { 0.toModularUnsafe() } }
-	for (n in 0 until m) {
-		stirling[n][n] = 1.toModularUnsafe()
-		cover[n][n] = factorial(n)
-		for (k in 1..n) {
-			stirling[n][k] = stirling[n - 1][k - 1] + stirling[n - 1][k] * k.toModularUnsafe()
-		}
-		cnk[n][0] = 1.toModularUnsafe()
-		cnk[n][n] = 1.toModularUnsafe()
-		for (k in 1..<n) {
-			cnk[n][k] = cnk[n - 1][k - 1] + cnk[n - 1][k]
-		}
-		for (k in 0..n) {
-			cover[n][k] = stirling[n][k] * factorial(k)
-		}
-	}
+	val cnk = List(m) { n -> ModularHArray(n + 1) { cnk(n, it) } }
+	val stirling2 = stirling2Table(m)
 
-	for (k in a.indices) {
-		if (a[k] == -1) {
-			empty++
-		} else {
-			seen.add(a[k])
-			unseen.remove(a[k])
+	fun fill(empty: Int, i: Int): ModularH {
+		var result = 0.toModularUnsafe()
+		val easy = (a.size - i).toModularUnsafe()
+		var k = 1.toModularUnsafe()
+		for (small in empty downTo i) {
+			result += k * stirling2[small][i] * factorial(i) * cnk[empty][small]
+			k *= easy
 		}
+		return result
+	}
+	val fill = List(m) { empty -> ModularHArray(empty + 1) { fill(empty, it) } }
+
+	var empty = 0
+	val unseen = (0..a.size).toSortedSet()
+	for (x in a) {
+		if (x == -1) empty++
+		unseen.remove(x)
 		val possible = unseen.take(empty + 1)
 		var ans = 0.toModularUnsafe()
 		for (i in possible.indices) {
-			val x = possible[i].toModular()
-			val easy = (unseen.size - i - 1 + seen.size).toModularUnsafe()
-			var k = 1.toModularUnsafe()
-			for (small in empty downTo i) {
-				var r = k
-				k *= easy
-				r *= cover[small][i]
-				r *= cnk[empty][small]
-				r *= x
-				ans += r
-			}
+			ans += fill[empty][i] * possible[i].toModularUnsafe()
 		}
 		print("$ans ")
 	}
+}
+
+private fun stirling2Table(size: Int): List<ModularHArray> {
+	val stirling2 = List(size) { ModularHArray(size) { 0.toModularUnsafe() } }
+	stirling2[0][0] = 1.toModularUnsafe()
+	for (n in stirling2.indices) for (k in 1..n) {
+		stirling2[n][k] = stirling2[n - 1][k - 1] + stirling2[n - 1][k] * k.toModularUnsafe()
+	}
+	return stirling2
 }
 
 fun main() = repeat(1) { solve() }
@@ -80,8 +70,6 @@ private value class ModularH(val x: Int) {
 	override fun toString() = x.toString()
 }
 private fun Int.toModularUnsafe() = ModularH(this)
-private fun Int.toModular() = ModularH(if (this >= 0) { if (this < ModularH.M) this else this % ModularH.M } else { ModularH.M - 1 - inv() % ModularH.M })
-private fun Long.toModular() = ModularH((if (this >= 0) { if (this < ModularH.M) this else this % ModularH.M } else { ModularH.M - 1 - inv() % ModularH.M }).toInt())
 
 @JvmInline
 private value class ModularHArray(val data: IntArray) {
@@ -95,8 +83,7 @@ private fun factorial(n: Int): ModularH {
 	while (n >= factorials.size) factorials.add(factorials.last() * factorials.size.toModularUnsafe())
 	return factorials[n]
 }
-private fun cnkSmallK(n: Long, k: Int): ModularH = if (k > 0) cnkSmallK(n - 1, k - 1) * n.toModular() / k.toModularUnsafe() else 1.toModularUnsafe()
-
+private fun cnk(n: Int, k: Int) = factorial(n) / factorial(k) / factorial(n - k)
 
 private fun readInt() = readln().toInt()
 private fun readStrings() = readln().split(" ")
