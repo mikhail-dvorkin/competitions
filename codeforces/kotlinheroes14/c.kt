@@ -4,28 +4,19 @@ private fun solve() {
 	var k = readInt()
 	val a = StringBuilder()
 	val b = StringBuilder()
-	if (k == 1) {
-		a.append("*")
-		b.append(".")
-	} else {
-		if (k % 5 == 1) {
-			a.append("*.")
-			b.append("..")
-			k -= 3
-		}
-		while (k >= 5) {
-			a.append(".*.")
-			b.append("...")
-			k -= 5
-		}
-		if (k == 3) {
-			a.append(".*")
-			b.append("..")
-			k -= 3
-		}
-		if (k != 0) return println("NO")
+
+	fun add(s: String, t: String) {
+		a.append(s)
+		b.append(t)
+		k -= (s + t).count { it == '.' }
 	}
 
+	if (k == 1) add("*", ".")
+	if (k % 5 == 1) add("*.", "..")
+	while (k >= 5) add(".*.", "...")
+	if (k == 3) add(".*", "..")
+
+	if (k != 0) return println("NO")
 	println("YES\n${a.length}\n$a\n$b")
 }
 

@@ -3,24 +3,22 @@ package codeforces.kotlinheroes14
 private fun solve() {
 	readInt()
 	val a = readInts()
-	var ans = 2.toModularUnsafe().pow(a.count { it == 0 })
+	val zeros = a.count { it == 0 }
+	var ans = fromZeros(zeros)
 	val prev = mutableMapOf<Int, ModularF>()
-	val rightZeros = IntArray(a.size + 1)
-	for (i in a.lastIndex downTo 1) {
-		rightZeros[i - 1] = rightZeros[i] + if (a[i] == 0) 1 else 0
-	}
 	var leftZeros = 0
 	for (i in a.indices) {
 		if (a[i] == 0) {
 			leftZeros++
 			continue
 		}
-		val p = prev[a[i]] ?: 0.toModularUnsafe()
-		ans += p * 2.toModularUnsafe().pow(rightZeros[i])
-		prev[a[i]] = (prev[a[i]] ?: 0.toModularUnsafe()) + 2.toModularUnsafe().pow(leftZeros)
+		ans += prev.getOrZero(a[i]) * fromZeros(zeros - leftZeros)
+		prev.increase(a[i], fromZeros(leftZeros))
 	}
 	println(ans)
 }
+
+private fun fromZeros(zeros: Int) = 2.toModularUnsafe().pow(zeros)
 
 fun main() = repeat(readInt()) { solve() }
 
@@ -49,6 +47,8 @@ private value class ModularF(val x: Int) {
 	override fun toString() = x.toString()
 }
 private fun Int.toModularUnsafe() = ModularF(this)
+private fun <K> MutableMap<K, ModularF>.getOrZero(key: K) = getOrDefault(key, 0.toModularUnsafe())
+private fun <K> MutableMap<K, ModularF>.increase(key: K, add: ModularF) = put(key, getOrZero(key) + add)
 
 private fun readInt() = readln().toInt()
 private fun readStrings() = readln().split(" ")

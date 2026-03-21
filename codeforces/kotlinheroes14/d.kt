@@ -1,18 +1,19 @@
 package codeforces.kotlinheroes14
 
-private fun solve() {
+private fun solve(): Boolean {
 	readInts()
 	val a = readInts()
 	val b = readInts()
-	println(if (can(a).intersect(can(b)).isNotEmpty()) "YES" else "NO")
+	return can(a) intersects can(b)
 }
 
-private fun can(a: List<Int>): Set<Int> {
-	if (a.size == 1) return a.toSet()
-	return a.drop(1).dropLast(1).toSet()
-}
+private fun can(a: List<Int>) = a.letIf(a.size > 1) { a.subList(1, a.size - 1) }.toSet()
 
-fun main() = repeat(readInt()) { solve() }
+fun main() = repeat(readInt()) { println(solve().iif("YES", "NO")) }
+
+private inline fun <T> T.letIf(condition: Boolean, block: (T) -> T) = if (condition) block(this) else this
+private fun <T> Boolean.iif(onTrue: T, onFalse: T) = if (this) onTrue else onFalse
+private infix fun <T> Set<T>.intersects(that: Set<T>) = if (size < that.size) any { it in that } else that.any { it in this }
 
 private fun readInt() = readln().toInt()
 private fun readStrings() = readln().split(" ")

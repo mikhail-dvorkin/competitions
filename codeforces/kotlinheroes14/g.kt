@@ -4,43 +4,30 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/**
- * wid > hei
- */
 private fun solve(wid: Int, hei: Int, r: Int): Int {
+	require(wid >= hei)
 	var ans = 0
 	for (y in 0..hei) {
-		var low = 0
-		var high = wid
-
-		if (y <= r) low = sqrtCeil(r.toLong() * r - y.toLong() * y)
-		if (y >= hei - r) high = wid - sqrtCeil(r.toLong() * r - (hei - y).toLong() * (hei - y))
-		if (low > high) continue
-		if (y <= r && y >= hei - r) {
-			ans += high - low + 1
-			continue
+		var low = legUp(r, y)
+		var high = wid - legUp(r, hei - y)
+		when ((y <= r) to (y >= hei - r)) {
+			false to false -> continue
+			true to false -> high = r
+			false to true -> low = wid - r
 		}
-		if (y <= r) {
-			high = r
-			if (low > high) continue
-			ans += high - low + 1
-			continue
-		}
-		if (y >= hei - r) {
-			low = wid - r
-			if (low > high) continue
-			ans += high - low + 1
-			continue
-		}
+		if (low <= high) ans += high - low + 1
 	}
 	return ans
 }
 
-fun sqrtCeil(x: Long): Int {
-	var y = floor(sqrt(x.toDouble())).roundToInt()
-	while (y.toLong() * y <= x) y++
-	return y
+private fun legUp(h: Int, a: Int) = if (a > h) 0 else sqrtCeilUp(h.sqr() - a.sqr())
+
+private fun sqrtCeilUp(x: Long): Int {
+	val y = floor(sqrt(x.toDouble())).roundToInt()
+	return y + if (y.toLong() * y <= x) 1 else 0
 }
+
+private fun Int.sqr() = this.toLong() * this
 
 private fun solve() {
 	val (wid, hei, r) = readInts()

@@ -1,38 +1,21 @@
 package codeforces.kotlinheroes14
 
 import kotlin.math.abs
+import kotlin.math.sign
 
 private fun solve() {
 	readInts()
 	val a = readInts()
 	val xs = readLongs().map { it - 1 }
-	val pos = LongArray(a.size)
-	val trash = mutableSetOf<Long>()
-	for (i in 1 until a.size) {
-		if (a[i] == a[i - 1]) {
-			pos[i] = pos[i - 1] + 2
-			trash.add(pos[i] - 1)
-			continue
-		}
-		pos[i] = pos[i - 1] + abs(a[i] - a[i - 1])
-	}
-	for (x in xs) {
-		if (trash.contains(x)) {
-			print("0 ")
-			continue
-		}
-		if (x > pos.last()) {
-			print("-1 ")
-			continue
-		}
+	val pos = a.zipWithNext { x, y -> abs(x - y).let { if (it == 0) 2 else it } }.scan(0L, Long::plus)
+	fun query(x: Long): Int {
+		if (x > pos.last()) return -1
 		val i = (-1..pos.size).binarySearch { pos[it] >= x }
-		if (x == pos[i]) {
-			print("${a[i]} ")
-			continue
-		}
-		val y = a[i - 1] + (x - pos[i - 1]) * (a[i] - a[i - 1]).compareTo(0)
-		print("$y ")
+		if (x == pos[i]) return a[i]
+		if (x == pos[i - 1] + 1 && a[i - 1] == a[i]) return 0
+		return a[i - 1] + (x - pos[i - 1]).toInt() * (a[i] - a[i - 1]).sign
 	}
+	println(xs.map(::query).joinToString(" "))
 }
 
 fun main() = repeat(1) { solve() }
