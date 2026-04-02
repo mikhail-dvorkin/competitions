@@ -26,6 +26,7 @@ if [ -n "$NUM_TESTS" ]; then
 	    echo $i>> seeds.txt
 	done
 fi
+#mv Cargo.lock Cargo.lock~
 cargo update
 cargo build --release
 cargo run --release --bin gen < seeds.txt
