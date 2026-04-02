@@ -1,6 +1,7 @@
 ﻿# Some Worlde-type games:
 - https://www.nytimes.com/games/wordle/
 - https://wordle-igra.ru/
+- https://ru-wordle.ru/
 - https://marinintim.com/slovl/
 - https://wordle.belousov.one/
 - https://vortjo.net/
