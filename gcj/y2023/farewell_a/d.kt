@@ -4,7 +4,7 @@ private fun solve(): Char {
 	var n = readLong() - 1
 	for (i in 1..Int.MAX_VALUE) {
 		val len = 26 * i
-		if (n < len) return ('A'.code + n / i).toChar()
+		if (n < len) return ('A'.code + n / i).toInt().toChar()
 		n -= len
 	}
 	error("")
