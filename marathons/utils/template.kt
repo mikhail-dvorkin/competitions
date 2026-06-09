@@ -22,6 +22,7 @@ private class TimeOutException : RuntimeException()
 private fun solve(input: Int, toVisualize: MutableList<Any>?): Int {
 	if (VERBOSE) log = PrintWriter(File("current~.log").writer(), true)
 	timeStart = System.currentTimeMillis()
+	debugNeeded = false
 	try {
 		checkTimeLimit()
 	} catch (_: TimeOutException) {
@@ -44,9 +45,11 @@ fun BufferedReader.readStrings() = readln().split(" ")
 fun BufferedReader.readInt() = readln().toInt()
 fun BufferedReader.readInts() = readStrings().map { it.toInt() }
 
+var debugNeeded = false
 private inline fun log(msg: () -> Any?) { log?.println(msg()) }
 private inline fun info(msg: () -> Any?) { if (VERBOSE) msg().also { print("$it\t"); log { it } } }
 private fun oppa() = info { "OPPA" + Thread.currentThread().stackTrace[2].lineNumber }
+private fun debug() { debugNeeded = true; info { "DEBUG" + Thread.currentThread().stackTrace[2].lineNumber } }
 
 fun main() {
 	@Suppress("USELESS_ELVIS", "UNNECESSARY_SAFE_CALL")
