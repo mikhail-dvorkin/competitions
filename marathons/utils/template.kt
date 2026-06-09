@@ -13,7 +13,7 @@ private val VERBOSE = !SUBMIT
 private var log: PrintWriter? = null
 @Suppress("ComplexRedundantLet")
 private val TIME_LIMIT = (2_000.also { TODO() } - 150)
-	.let { it * marathons.utils.Evaluator.localTimeCoefficient((::solve).javaClass) } // TESTING
+	.let { it * marathons.utils.Evaluator.localTimeCoefficient((::solve).javaClass) } //TESTING
 private var timeStart = 0L
 private fun timePassed() = (System.currentTimeMillis() - timeStart) * 1.0 / TIME_LIMIT
 private fun checkTimeLimit(threshold: Double = 1.0) { if (timePassed() >= threshold) throw TimeOutException() }
