@@ -26,17 +26,25 @@ fun statClear() {
 	maxTimeTest = -1L
 }
 
+fun meanBeautiful() = (sumScores / tests).let { mean -> if (mean > 1e5) mean.roundToLong() else Evaluator.round(mean, 2) }
+
+fun List<Double>.median() = sorted().let { (it[size / 2] + it[(size - 1) / 2]) * 0.5 }
+
 fun statPublish(sb: StringBuilder) {
 	if (tests > 0) {
 		stat.forEach { (key, list) ->
-			sb.append("$key\t${list.sum() / tests}\n")
+			sb.append(key)
+			sb.append("\t${list.sum() / tests} avg per test")
+			sb.append("\t#${list.size}")
+			sb.append("\tavg${list.average()}")
+			sb.append("\tmed${list.median()}")
+			sb.append("\n")
 		}
 		val mean = sumScores / tests
 		val std = sqrt(sumScores2 / tests - mean * mean)
 		val scoreName = if (Evaluator._useMyScore) "MyScore" else "Score"
 		sb.append("(${scoreRange.joinToString("…")}, ±").append(Evaluator.round(100 * std / mean, 2)).append("%)")
-		sb.append("=========================== ").append(scoreName).append(" = ")
-		sb.append(if (mean > 1e5) mean.roundToLong() else Evaluator.round(mean, 2))
+		sb.append("=========================== ").append(scoreName).append(" = ").append(meanBeautiful())
 		if (statTimed.isNotEmpty()) {
 			val s = statTimed
 				.map { it.key to it.value * 1.0 / totalTime }
