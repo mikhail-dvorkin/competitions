@@ -97,6 +97,7 @@ private fun runAndVisualizeTheir(
 	theirLabelsMap.forEach { Evaluator._outcomeLabels.add("${it.key}=${it.value}") }
 }
 
+@Deprecated("use atcoderVisualizer")
 fun atcoderVisualizerCallable(
 	solution: ((BufferedReader, PrintWriter) -> List<Any>?),
 	isInteractive: Boolean = false,
