@@ -82,6 +82,10 @@ class Evaluator(
 
 		fun projectFolder() = _project!!.replace(".", "/")
 
+		fun solutionFile() =
+			@Suppress("RECEIVER_NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+			File(projectFolder()).listFiles { it.name.endsWith(".kt") && it.readText().contains("private val SUBMIT") }.single()!!
+
 		fun setOutFile() {
 			_outFile = File(_outFolder, "$_seed_padded.out")
 			_outFile!!.parentFile.mkdirs()
@@ -184,6 +188,7 @@ fun evaluate(
 ) {
 	statClear()
 	processor?.preprocess()
+	val solutionFile = Evaluator.solutionFile()
 	Evaluator._visScreen = true
 	for (seed in visualizeOnScreenRange) {
 		if (Evaluator.text() || !Evaluator._visScreen) break
@@ -203,6 +208,8 @@ fun evaluate(
 		println(score)
 		statNoteOutcomes(score)
 	}
+	val target = File(Evaluator._outFolder, "score" + meanBeautiful().toString() + "_" + solutionFile.name)
+	solutionFile.copyTo(target, overwrite = true)
 	val sb = StringBuilder()
 	processor?.postprocess()
 	statPublish(sb)
