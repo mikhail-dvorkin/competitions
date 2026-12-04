@@ -61,6 +61,10 @@ fun day2(input: List<String>): List<Int> {
 	return (1..2).map { solve2(it, data) }
 }
 
+/**
+ * As solved online:
+ * https://www.youtube.com/live/JBHUL0N5zRY
+ */
 fun day3(input: List<String>): Pair<Int, Int> {
 	val hei = input.size
 	val wid = input[0].length
