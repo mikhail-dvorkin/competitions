@@ -18,7 +18,7 @@ fun getPipePrefix() = if (isWindows) "\\\\.\\pipe\\" else "/tmp/"
 val randomForPipeNames = Random(System.currentTimeMillis())
 
 fun <T> runViaRedirector(server: (String) -> T, solution: (BufferedReader, PrintWriter) -> List<Any>?): Pair<T, List<Any>?> {
-	val pipeName = "r" + randomForPipeNames.nextULong()
+	val pipeName = "rr" + randomForPipeNames.nextULong()
 	var artifacts: List<Any>? = null
 	val t = thread {
 		val input = runUntilNoExceptions { File(getPipePrefix() + "$pipeName.in").bufferedReader() }
