@@ -26,13 +26,10 @@ fun day1(input: List<String>): List<BigInteger> {
 	val take = 3
 	val data = input.map { it.toInt() }
 	val keyToCount = data.groupBy { it }.map { it.key to it.value.count() }.sortedByDescending { it.second }
-	val answers = mutableListOf<BigInteger>()
-	for (sorted in listOf(keyToCount, keyToCount.reversed())) {
+	return listOf(keyToCount, keyToCount.reversed()).map { sorted ->
 		require(sorted[take - 1].second != sorted[take].second)
-		val answer = sorted.take(take).map { it.first.toBigInteger() }.reduce(BigInteger::multiply)
-		answers.add(answer)
+		sorted.take(take).map { it.first.toBigInteger() }.reduce(BigInteger::multiply)
 	}
-	return answers
 }
 
 fun solve2(level: Int, input: String, letters: String = "roygbv"): Int {
