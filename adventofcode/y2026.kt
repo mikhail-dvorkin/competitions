@@ -114,3 +114,26 @@ fun day3(input: List<String>): Pair<Int, Int> {
 	ans2 /= 4
 	return ans1 to ans2
 }
+
+fun solve4(data: String): Int {
+	return (1..data.length).first { period ->
+		val letters = CharArray(period) { '?' }
+		for (i in data.indices) {
+			if (data[i] == '?') continue
+			val j = i % period
+			if (letters[j] == '?') letters[j] = data[i]
+			if (letters[j] != data[i]) return@first false
+		}
+		true
+	}
+}
+
+fun day4(input: List<String>): Int {
+	require(solve4("rgbrgbrgbr") == 3)
+	require(solve4("?rv") == 2)
+	require(solve4("o??v???y") == 5)
+	require(solve4("??bg?v??") == 4)
+	require(solve4("??b?????") == 1)
+	require(solve4("???") == 1)
+	return input.sumOf(::solve4)
+}
