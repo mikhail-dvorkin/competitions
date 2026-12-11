@@ -4,8 +4,8 @@ import kotlin.math.abs
 
 private fun solve() {
 	val (n, a, b) = readInts()
-	val cand = listOf(1, n, (a + b) / 2)
-	println(cand.maxOf { minOf(abs(it - a), abs(it - b)) } )
+	val candidates = listOf(1, n, (a + b) / 2)
+	println(candidates.maxOf { minOf(abs(it - a), abs(it - b)) } )
 }
 
 fun main() = repeat(readInt()) { solve() }

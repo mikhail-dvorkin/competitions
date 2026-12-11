@@ -11,10 +11,12 @@ private fun solve() {
 			end[name] = maxOf(end.getOrElse(name) { t }, t) + x
 		} else {
 			val e = end.getOrElse(name) { -1 }
-			println(if (t < e) "YES" else "NO")
+			println((t < e).iif("YES", "NO"))
 		}
 	}
 }
+
+private fun <T> Boolean.iif(onTrue: T, onFalse: T) = if (this) onTrue else onFalse
 
 fun main() = repeat(1) { solve() }
 

@@ -2,12 +2,10 @@ package codeforces.kotlinheroes15
 
 private fun solve() {
 	val (_, k) = readLongs()
-	val a = readInts().reversed()
+	val a = readLongs().reversed()
 	val ans = (-1..a.size).binarySearch { skip ->
-		var take = 0L
-		for (i in skip until a.size step (skip + 1)) {
-			take += a[i]
-		}
+		val positions = skip..<a.size step skip + 1
+		val take = positions.sumOf { a[it] }
 		take <= k
 	}
 	println(ans)
@@ -23,5 +21,4 @@ fun main() = repeat(readInt()) { solve() }
 
 private fun readInt() = readln().toInt()
 private fun readStrings() = readln().split(" ")
-private fun readInts() = readStrings().map { it.toInt() }
 private fun readLongs() = readStrings().map { it.toLong() }

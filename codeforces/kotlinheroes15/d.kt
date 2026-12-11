@@ -3,36 +3,24 @@ package codeforces.kotlinheroes15
 import kotlin.random.Random
 
 private fun solve() {
-	val (n, opCount) = readInts()
-	fun perform(ops: List<List<Int>>): LongArray {
-		val r = Random(566)
-		val v = LongArray(n) { r.nextLong() }
-		var h = 0L
-		for (i in v.indices) {
-			h += (i + 1) * v[i]
-		}
-		val hs = LongArray(opCount + 1)
-		hs[0] = h
-		for (i in ops.indices) {
-			val (x, y) = ops[i]
-			h -= (x + 1) * v[x]
-			h -= (y + 1) * v[y]
-			val t = v[x]; v[x] = v[y]; v[y] = t
-			h += (x + 1) * v[x]
-			h += (y + 1) * v[y]
-			hs[i + 1] = h
-		}
-		return hs
-	}
-	val ops = List(opCount) { readInts().map { it - 1 } }
-	val h1 = perform(ops)
-	val h2 = perform(ops.reversed())
-	var ans = 0
-	for (i in ops.indices) {
-		if (h1[i] == h2[opCount - 1 - i]) ans++
-	}
+	val (n, swapCount) = readInts()
+	val swaps = List(swapCount) { readInts().map { it - 1 } }
+	val h1 = perform(n, swaps).dropLast(1)
+	val h2 = perform(n, swaps.reversed()).dropLast(1).reversed()
+	val ans = h1.indices.count { h1[it] == h2[it] }
 	println(ans)
 }
+
+fun perform(n: Int, swaps: List<List<Int>>): List<Long> {
+	val r = Random(566)
+	val a = LongArray(n) { r.nextLong() }
+	return swaps.scan(0L) { hash, (x, y) ->
+		a.swap(x, y)
+		hash + (x - y) * (a[x] - a[y])
+	}
+}
+
+private fun LongArray.swap(x: Int, y: Int) { val t = this[x]; this[x] = this[y]; this[y] = t }
 
 fun main() = repeat(readInt()) { solve() }
 
