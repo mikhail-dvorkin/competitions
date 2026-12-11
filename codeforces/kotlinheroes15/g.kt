@@ -24,10 +24,6 @@ private fun solve() {
 
 private fun <T> List<T>.getCoerced(index: Int) = get(index.coerceIn(indices))
 private fun <T> Iterable<T>.cumulativeCount(predicate: (T) -> Boolean) = scan(0) { acc, t -> acc + if (predicate(t)) 1 else 0 }
-private fun <T> Iterable<T>.cumulativeSumOf(selector: (T) -> Long) = scan(0L) { acc, t -> acc + selector(t) }
-private fun <T> Iterable<T>.cumulativeSumIntOf(selector: (T) -> Int) = scan(0) { acc, t -> acc + selector(t) }
-private fun Iterable<Int>.cumulativeSum() = scan(0L, Long::plus)
-private fun Iterable<Int>.cumulativeSumInt() = scan(0, Int::plus)
 
 class QueueMin(maxSize: Int) {
 	val a: StackMin = StackMin(maxSize)
